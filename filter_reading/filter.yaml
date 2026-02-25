@@ -1,0 +1,24 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: filterreading
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: filterreading
+  template:
+    metadata:
+      labels:
+        app: filterreading
+    spec:
+      containers:
+      - name: filterreading
+        image: $FILTER_IMAGE
+        env:
+        - name: GCP_PROJECT
+          value: $PROJECT
+        - name: TOPIC_NAME
+          value: "ms4design"
+        - name: SUBSCRIPTION_ID
+          value: "ms4-filter-sub"
